@@ -127,7 +127,9 @@ Implement the agreed cases with the approved strategy, run them, and report:
   timeout too (a hung test host otherwise stalls the run for hours, with no result): a run that
   times out counts as killed only if the same tests finish on the unmutated code. Mutate one change
   at a time: apply it, run, undo it, and check that the file matches its copy from before the
-  mutation (a hash) before the next one, so mutants never stack.
+  mutation (a hash) before the next one, so mutants never stack. A mutant built with
+  relaxed settings (warnings allowed) never shares output folders with the real build: a later
+  incremental build reuses its output and hides errors. Use a copy, or fully rebuild afterwards.
 - Anything you couldn't test, and why.
 - Contradictions found while executing, reported and not resolved.
 

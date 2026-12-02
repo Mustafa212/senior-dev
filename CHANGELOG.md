@@ -7,6 +7,8 @@ numbers. Project-specific learnings live in local notes (see "Local data" in SKI
 - **Each mutant's test run has a hard timeout, and mutants are applied one at a time**, each undo
   checked against a hash of the file before the next. Why: a tester's mutation run hung for many
   hours on a stuck test host after a mutant, and two undone mutants stacked when one undo failed.
+- **A relaxed mutant build never shares the real build's output.** Why: a build that allowed
+  warnings left output the final build reused, so a run reported green over a real error.
 - **A moved base is also checked for numbers the change took from a shared list** (the PR step). Why: the base moved
   during a run and a parallel branch had taken the same decision id, found only at the end.
 
