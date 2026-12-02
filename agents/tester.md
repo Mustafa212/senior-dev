@@ -123,7 +123,11 @@ Implement the agreed cases with the approved strategy, run them, and report:
   .NET, `-p:UseSharedCompilation=false -nodeReuse:false`), under a hard timeout. A mutant whose build
   times out is "not viable": list it apart from killed and survived. A copy you mutate needs every
   file the build reads (shared build props, analyzer config), and its unmutated baseline must build
-  and pass first, or every mutant fails for the copy's reason.
+  and pass first, or every mutant fails for the copy's reason. Each mutant's test run gets a hard
+  timeout too (a hung test host otherwise stalls the run for hours, with no result): a run that
+  times out counts as killed only if the same tests finish on the unmutated code. Mutate one change
+  at a time: apply it, run, undo it, and check that the file matches its copy from before the
+  mutation (a hash) before the next one, so mutants never stack.
 - Anything you couldn't test, and why.
 - Contradictions found while executing, reported and not resolved.
 
