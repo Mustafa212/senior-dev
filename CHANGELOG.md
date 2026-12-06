@@ -3,7 +3,9 @@
 Newest first. Each entry records what changed and why, generically: no project names or ticket
 numbers. Project-specific learnings live in local notes (see "Local data" in SKILL.md).
 
-## Unreleased — 2026-12-02 (test runs under a timeout, ids on a moved base)
+## 1.14.0 — 2026-12-06 (safer mutation runs, checks before a merge, model fallback)
+
+### 2026-12-02 (test runs under a timeout, ids on a moved base)
 - **Each mutant's test run has a hard timeout, and mutants are applied one at a time**, each undo
   checked against a hash of the file before the next. Why: a tester's mutation run hung for many
   hours on a stuck test host after a mutant, and two undone mutants stacked when one undo failed.
@@ -12,7 +14,7 @@ numbers. Project-specific learnings live in local notes (see "Local data" in SKI
 - **A moved base is also checked for numbers the change took from a shared list** (the PR step). Why: the base moved
   during a run and a parallel branch had taken the same decision id, found only at the end.
 
-## Unreleased — 2026-11-12 (the checks before a merge)
+### 2026-11-12 (the checks before a merge)
 - **The blind tests run again on the final tip.** When the branch merges its base after the tests
   ran, the tip goes into the tester's branch and its tests rerun there. Why: in a run with parallel
   branches, each lane merged the base after its blind tests, and only a rerun could show the tests
@@ -30,7 +32,7 @@ numbers. Project-specific learnings live in local notes (see "Local data" in SKI
 - **The tester hands back only after its runs finish.** Why: agents ended their turn while their
   own run was still queued, so the report described results nobody had seen.
 
-## Unreleased — 2026-11-10 (mutant builds can't hang the machine)
+### 2026-11-10 (mutant builds can't hang the machine)
 - **Mutants build without the shared compiler server, under a timeout.** The tester builds each mutant
   with any shared compiler server or build daemon off (for .NET, `-p:UseSharedCompilation=false
   -nodeReuse:false`), with a hard timeout, and lists a mutant whose build times out as "not viable".
@@ -44,7 +46,7 @@ numbers. Project-specific learnings live in local notes (see "Local data" in SKI
   Why: on GNU systems the BSD fallback `stat -f %m` prints filesystem status, so during a lock
   hand-off the wrapper died with "File: unbound variable". A self-test with a fake `stat` covers it.
 
-## Unreleased — 2026-11-03 (fallback when a subagent's model is refused)
+### 2026-11-03 (fallback when a subagent's model is refused)
 - **A refused model falls back to the session's model.** When the client refuses the model picked for
   the reviewer or tester (an access or quota error), the same brief goes again with the session's
   model, the user is told in one line, and the substitute is recorded for the rest of the run. Why:
