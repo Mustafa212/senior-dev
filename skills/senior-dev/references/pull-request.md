@@ -24,6 +24,10 @@ or "Nothing", means nothing happens.
   (a secret scanner, a linter), run them on the change set before the final report's build and
   tests: `pre-commit run --files <change set>`, or the hook tool the repository uses. A rejection
   fixed now doesn't invalidate green runs later. The commit below still runs every hook.
+- **A base that moved:** besides conflicting lines, check the numbers the change took from a
+  shared list (decision or deviation ids, migration ids) against the new base and the other remote
+  branches, and renumber yours before the final runs. Two branches can take the same next number
+  without any line conflicting.
 - **The commit message:** the one from the final report, in the repo's convention (Conventional
   Commits when a commit-msg hook or the project's rules require it), written to
   `.ai-session/commit-msg.txt`.
